@@ -4,9 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
-/**
- * Lien entre un utilisateur et un lieu qu'il suit.
- */
 class PlaceUser extends Pivot
 {
     public $timestamps = false;

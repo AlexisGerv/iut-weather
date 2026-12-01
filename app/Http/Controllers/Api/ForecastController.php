@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 class ForecastController extends Controller
 {
     /**
-     * Prévisions météo d'une ville.
+     * Weather forecast for a city.
      */
     public function __invoke(Request $request, OpenWeatherService $weather): JsonResponse
     {

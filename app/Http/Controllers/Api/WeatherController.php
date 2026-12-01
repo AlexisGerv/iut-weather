@@ -11,7 +11,7 @@ use Illuminate\Http\JsonResponse;
 class WeatherController extends Controller
 {
     /**
-     * Météo actuelle de Dijon.
+     * Current weather in Dijon.
      */
     public function __invoke(OpenWeatherService $weather): JsonResponse
     {

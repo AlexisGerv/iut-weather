@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Aligne la table users sur le diagramme du projet.
+     * Align the users table with the project diagram.
      */
     public function up(): void
     {

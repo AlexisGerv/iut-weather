@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 class GeocodingController extends Controller
 {
     /**
-     * Coordonnées des villes correspondant au nom recherché.
+     * Coordinates of the cities matching the searched name.
      */
     public function __invoke(Request $request, OpenWeatherService $weather): JsonResponse
     {

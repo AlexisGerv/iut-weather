@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Http;
 class OpenWeatherService
 {
     /**
-     * Récupère la météo actuelle d'une ville (mise en cache).
+     * Get the current weather of a city (cached).
      *
      * @return array<string, mixed>
      *
@@ -49,7 +49,7 @@ class OpenWeatherService
     }
 
     /**
-     * Récupère les coordonnées des villes correspondant à un nom (API /geo/1.0/direct, mise en cache).
+     * Get the coordinates of the cities matching a name (/geo/1.0/direct API, cached).
      *
      * @return list<array{name: string, country: string, state: ?string, latitude: float, longitude: float}>
      *
@@ -82,7 +82,7 @@ class OpenWeatherService
     }
 
     /**
-     * Récupère les prévisions météo sur 5 jours, par pas de 3 heures (API /data/2.5/forecast, mise en cache).
+     * Get the 5-day forecast in 3-hour steps (/data/2.5/forecast API, cached).
      *
      * @return array{city: string, country: string, latitude: float, longitude: float, forecasts: list<array{forecast_at: string, description: string, icon: string, temperature: float, feels_like: float, temp_min: float, temp_max: float, humidity: int, pressure: int, wind_speed: float, precipitation_probability: float}>}
      *
@@ -128,7 +128,7 @@ class OpenWeatherService
     }
 
     /**
-     * Récupère les prévisions météo d'une ville à partir de son nom, ou null si la ville est introuvable.
+     * Get the forecast of a city from its name, or null if the city cannot be found.
      *
      * @return array{city: string, country: string, latitude: float, longitude: float, forecasts: list<array<string, mixed>>}|null
      *

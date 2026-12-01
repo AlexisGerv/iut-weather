@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 class PlaceSeeder extends Seeder
 {
     /**
-     * Ajoute quelques villes françaises.
+     * Add a few French cities.
      */
     public function run(): void
     {

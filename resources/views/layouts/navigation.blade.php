@@ -15,6 +15,11 @@
                     <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
                         Accueil
                     </x-nav-link>
+                    @auth
+                        <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                            Tableau de bord
+                        </x-nav-link>
+                    @endauth
                 </div>
             </div>
 
@@ -77,6 +82,11 @@
             <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('home')">
                 Accueil
             </x-responsive-nav-link>
+            @auth
+                <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                    Tableau de bord
+                </x-responsive-nav-link>
+            @endauth
         </div>
 
         <!-- Responsive Settings Options -->

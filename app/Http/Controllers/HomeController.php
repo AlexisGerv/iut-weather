@@ -10,7 +10,7 @@ use Illuminate\View\View;
 class HomeController extends Controller
 {
     /**
-     * Page d'accueil avec la météo actuelle de Dijon.
+     * Home page showing the current weather in Dijon.
      */
     public function __invoke(OpenWeatherService $weather): View
     {

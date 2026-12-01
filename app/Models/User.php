@@ -10,13 +10,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 #[Fillable(['name', 'email', 'password', 'unit'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     /**
      * Get the attributes that should be cast.
@@ -31,15 +32,11 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * Les lieux suivis par l'utilisateur.
-     *
-     * @return BelongsToMany<Place, $this>
-     */
     public function places(): BelongsToMany
     {
         return $this->belongsToMany(Place::class)
             ->using(PlaceUser::class)
-            ->withPivot(['is_favorite', 'send_forecast']);
+            ->withPivot('send_forecast')
+            ->withPivot('is_favorite');
     }
 }
