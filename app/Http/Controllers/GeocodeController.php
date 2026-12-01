@@ -25,6 +25,6 @@ class GeocodeController extends Controller
 
         $place = $this->createUserPlace($request->user(), $locations[0], $request->boolean('link'));
 
-        return redirect()->route('dashboard', ['place' => $place]);
+        return redirect()->route('weather', ['place' => $place]);
     }
 }

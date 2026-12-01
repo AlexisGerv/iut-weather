@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 
 Route::middleware('auth')->group(function () {
-    Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::get('weather', DashboardController::class)->name('weather');
     Route::post('geocode', GeocodeController::class)->name('geocode');
     Route::post('places/{place}', [PlaceController::class, 'associate'])->name('places.associate');
     Route::delete('places/{place}', [PlaceController::class, 'dissociate'])->name('places.dissociate');

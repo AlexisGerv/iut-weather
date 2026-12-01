@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            Tableau de bord
+            Météo
         </h2>
     </x-slot>
 
@@ -24,6 +24,19 @@
 
                         <x-primary-button>Rechercher</x-primary-button>
                     </form>
+
+                    <div>
+                        <h3 class="text-lg font-semibold">Mes villes</h3>
+                        <ul>
+                            @forelse ($places as $savedPlace)
+                                <li>
+                                    <a href="{{ route('weather', ['place' => $savedPlace]) }}" class="text-blue-600 underline">{{ $savedPlace->name }}</a>
+                                </li>
+                            @empty
+                                <li>Aucune ville enregistrée pour l'instant.</li>
+                            @endforelse
+                        </ul>
+                    </div>
 
                     @if ($place)
                         <h3 class="text-lg font-semibold">{{ $place->name }}</h3>

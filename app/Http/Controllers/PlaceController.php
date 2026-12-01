@@ -12,13 +12,13 @@ class PlaceController extends Controller
     {
         $request->user()->places()->syncWithoutDetaching($place);
 
-        return redirect()->route('dashboard', ['place' => $place]);
+        return redirect()->route('weather', ['place' => $place]);
     }
 
     public function dissociate(Request $request, Place $place): RedirectResponse
     {
         $request->user()->places()->detach($place);
 
-        return redirect()->route('dashboard', ['place' => $place]);
+        return redirect()->route('weather', ['place' => $place]);
     }
 }

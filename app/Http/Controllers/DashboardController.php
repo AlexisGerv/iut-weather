@@ -46,6 +46,7 @@ class DashboardController extends Controller
             'place' => $place,
             'weather' => $weather,
             'forecast' => $forecast,
+            'places' => $user->places,
         ]);
     }
 }

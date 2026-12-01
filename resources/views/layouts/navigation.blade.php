@@ -16,8 +16,8 @@
                         Accueil
                     </x-nav-link>
                     @auth
-                        <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                            Tableau de bord
+                        <x-nav-link :href="route('weather')" :active="request()->routeIs('weather')">
+                            Météo
                         </x-nav-link>
                     @endauth
                 </div>
@@ -83,8 +83,8 @@
                 Accueil
             </x-responsive-nav-link>
             @auth
-                <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                    Tableau de bord
+                <x-responsive-nav-link :href="route('weather')" :active="request()->routeIs('weather')">
+                    Météo
                 </x-responsive-nav-link>
             @endauth
         </div>
